@@ -45,6 +45,56 @@ footer{text-align:center;border-top:1px solid #28231a;padding:24px 0;color:#aeb1
 <a class="btn" href="https://youtube.com/@indraflutevibes" target="_blank" rel="noopener" onclick="event.preventDefault(); const link=this; link.classList.add('pressed'); setTimeout(() => { window.open(link.href, '_blank', 'noopener'); link.classList.remove('pressed'); }, 300);">▶ Explore My YouTube</a>
 </div>
 </div></div>
+  
+<section class="music-player">
+  <h2>🎵 My Flute Music</h2>
+  <p>Enjoy peaceful flute melodies.</p>
+
+  <audio id="fluteAudio" preload="none">
+    <source src="Radhe%20Radhe%20Krishna.%20flute.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicButton">
+    👑 PLAY FLUTE MUSIC
+  </button>
+</section>
+
+<script>
+const fluteAudio = document.getElementById("fluteAudio");
+const musicButton = document.getElementById("musicButton");
+let musicStarting = false;
+
+musicButton.addEventListener("click", () => {
+  if (musicStarting) return;
+
+  if (!fluteAudio.paused) {
+    fluteAudio.pause();
+    musicButton.textContent = "👑 PLAY FLUTE MUSIC";
+    return;
+  }
+
+  musicStarting = true;
+  musicButton.classList.add("is-loading");
+  musicButton.textContent = "✨ GETTING READY...";
+
+  setTimeout(() => {
+    fluteAudio.play().then(() => {
+      musicButton.textContent = "⏸ PAUSE FLUTE MUSIC";
+    }).catch(() => {
+      musicButton.textContent = "👑 PLAY FLUTE MUSIC";
+      alert("Music could not play. Please try again.");
+    }).finally(() => {
+      musicStarting = false;
+      musicButton.classList.remove("is-loading");
+    });
+  }, 3000);
+});
+
+fluteAudio.addEventListener("ended", () => {
+  musicButton.textContent = "👑 PLAY FLUTE MUSIC";
+});
+</script>
+  
 <section id="about"><div class="wrap"><div class="card">
 <h2>About Me</h2>
 <p>Hello! I am Vedant Shankar. Welcome to my personal music website. Here, I share my interest in flute music, melodies and creative work.</p>
